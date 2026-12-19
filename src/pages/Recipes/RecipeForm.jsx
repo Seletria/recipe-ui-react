@@ -1,15 +1,4 @@
-import { useState } from 'react'
-
-const emptyForm = {
-  name: '',
-  category: 'Breakfast',
-  duration: 20,
-  difficulty: 'Easy',
-  ingredients: '',
-}
-
-function RecipeForm({ onAdd }) {
-  const [form, setForm] = useState(emptyForm)
+function RecipeForm({ onAdd, form, setForm }) {
 
   function handleChange(e) {
     const { name, value } = e.target

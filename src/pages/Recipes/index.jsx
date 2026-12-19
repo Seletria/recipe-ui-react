@@ -20,9 +20,16 @@ const initialRecipes = [
     ingredients: ['Flour', 'Milk', 'Egg', 'Sugar'],
   },
 ]
-
+const emptyForm = {
+  name: '',
+  category: 'Breakfast',
+  duration: 20,
+  difficulty: 'Easy',
+  ingredients: '',
+}
 function Recipes() {
   const [recipes, setRecipes] = useState(initialRecipes)
+  const [newRecipeForm, setNewRecipeForm] = useState(emptyForm)
 
   function handleAdd(recipe) {
     setRecipes([recipe, ...recipes])
@@ -37,7 +44,7 @@ function Recipes() {
     <>
       <section>
         <h2>Add New Recipe</h2>
-        <RecipeForm onAdd={handleAdd} />
+        <RecipeForm onAdd={handleAdd} form={newRecipeForm} setForm={setNewRecipeForm} />
       </section>
       <section>
         <h2>Recipes ({recipes.length})</h2>
