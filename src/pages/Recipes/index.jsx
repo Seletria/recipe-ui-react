@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Modal from '../../components/Modal'
 import RecipeList from './RecipeList'
 import CreateRecipeForm from './CreateRecipeForm'
 
@@ -23,9 +24,11 @@ const initialRecipes = [
 
 function Recipes() {
   const [recipes, setRecipes] = useState(initialRecipes)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   function handleAdd(recipe) {
     setRecipes([recipe, ...recipes])
+    setIsModalOpen(false)
   }
 
   function handleDelete(id) {
@@ -36,16 +39,24 @@ function Recipes() {
   return (
     <>
       <section>
-        <h2>Add New Recipe</h2>
-        <CreateRecipeForm onAdd={handleAdd} />
-      </section>
-      <section>
-        <h2>Recipes ({recipes.length})</h2>
+        <div className="section-header">
+          <h2>Recipes ({recipes.length})</h2>
+          <button type="button" onClick={() => setIsModalOpen(true)}>
+            Add New Recipe
+          </button>
+        </div>
         <RecipeList recipes={recipes} onDelete={handleDelete} />
         {recipes.length === 0 && (
           <p id="empty-message">No recipes yet. Add your first one above.</p>
         )}
       </section>
+      <Modal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        title="Add New Recipe"
+      >
+        <CreateRecipeForm onAdd={handleAdd} />
+      </Modal>
     </>
   )
 }
