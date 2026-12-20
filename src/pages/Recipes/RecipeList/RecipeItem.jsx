@@ -1,4 +1,4 @@
-function RecipeItem({ recipe, onDelete }) {
+function RecipeItem({ recipe, onDelete, onEdit }) {
   return (
     <li className="recipe">
       <div>
@@ -8,13 +8,22 @@ function RecipeItem({ recipe, onDelete }) {
         </p>
         <p className="ingredients">{recipe.ingredients.join(', ')}</p>
       </div>
-      <button
-        className="delete-btn"
-        aria-label={`Delete ${recipe.name}`}
-        onClick={() => onDelete(recipe.id)}
-      >
-        Delete
-      </button>
+      <div className="recipe-actions">
+        <button
+          className="edit-btn"
+          aria-label={`Edit ${recipe.name}`}
+          onClick={() => onEdit(recipe)}
+        >
+          Edit
+        </button>
+        <button
+          className="delete-btn"
+          aria-label={`Delete ${recipe.name}`}
+          onClick={() => onDelete(recipe.id)}
+        >
+          Delete
+        </button>
+      </div>
     </li>
   )
 }

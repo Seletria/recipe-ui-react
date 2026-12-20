@@ -1,10 +1,15 @@
 import RecipeItem from './RecipeItem'
 
-function RecipeList({ recipes, onDelete }) {
+function RecipeList({ recipes, onDelete, onEdit }) {
   return (
     <ul id="recipe-list">
       {recipes.map((recipe) => (
-        <RecipeItem key={recipe.id} recipe={recipe} onDelete={onDelete} />
+        <RecipeItem
+          key={recipe.id}
+          recipe={recipe}
+          onDelete={onDelete}
+          onEdit={onEdit}
+        />
       ))}
     </ul>
   )

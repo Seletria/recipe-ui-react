@@ -1,6 +1,6 @@
 import { emptyForm } from "./empty-form"
 
-function RecipeForm({ onAdd, form, setForm }) {
+function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
 
   function handleChange(e) {
     const { name, value } = e.target
@@ -11,7 +11,7 @@ function RecipeForm({ onAdd, form, setForm }) {
     e.preventDefault()
 
     const recipe = {
-      id: Date.now(),
+      id: form.id ?? Date.now(),
       name: form.name.trim(),
       category: form.category,
       duration: Number(form.duration),
@@ -99,7 +99,7 @@ function RecipeForm({ onAdd, form, setForm }) {
         onChange={handleChange}
       />
 
-      <button type="submit">Add Recipe</button>
+      <button type="submit">{submitLabel}</button>
     </form>
   )
 }

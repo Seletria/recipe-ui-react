@@ -136,13 +136,31 @@ ul {
   color: #5f5750;
 }
 
-.delete-btn {
+.recipe-actions {
+  display: flex;
   flex-shrink: 0;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
   margin-top: 0;
   padding: 6px 12px;
   font-size: 0.85rem;
-  color: #a33527;
   background: #ffffff;
+}
+
+.edit-btn {
+  color: #5f5750;
+  border: 1px solid #cfc8be;
+}
+
+.edit-btn:hover {
+  background: #f3ede6;
+}
+
+.delete-btn {
+  color: #a33527;
   border: 1px solid #e3b8b0;
 }
 

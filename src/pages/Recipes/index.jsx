@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Modal from '../../components/Modal'
 import RecipeList from './RecipeList'
 import CreateRecipeForm from './CreateRecipeForm'
+import EditRecipeForm from './EditRecipeForm'
 
 const initialRecipes = [
   {
@@ -25,10 +26,20 @@ const initialRecipes = [
 function Recipes() {
   const [recipes, setRecipes] = useState(initialRecipes)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [editingRecipe, setEditingRecipe] = useState(null)
 
   function handleAdd(recipe) {
     setRecipes([recipe, ...recipes])
     setIsModalOpen(false)
+  }
+
+  function handleUpdate(updatedRecipe) {
+    setRecipes(
+      recipes.map((recipe) =>
+        recipe.id === updatedRecipe.id ? updatedRecipe : recipe,
+      ),
+    )
+    setEditingRecipe(null)
   }
 
   function handleDelete(id) {
@@ -45,7 +56,11 @@ function Recipes() {
             Add New Recipe
           </button>
         </div>
-        <RecipeList recipes={recipes} onDelete={handleDelete} />
+        <RecipeList
+          recipes={recipes}
+          onDelete={handleDelete}
+          onEdit={setEditingRecipe}
+        />
         {recipes.length === 0 && (
           <p id="empty-message">No recipes yet. Add your first one above.</p>
         )}
@@ -57,6 +72,19 @@ function Recipes() {
       >
         <CreateRecipeForm onAdd={handleAdd} />
       </Modal>
+      {Boolean(editingRecipe) &&
+        <Modal
+          isOpen={true}
+          onClose={() => setEditingRecipe(null)}
+          title="Edit Recipe"
+        >
+          <EditRecipeForm
+            key={editingRecipe.id}
+            recipe={editingRecipe}
+            onSave={handleUpdate}
+          />
+        </Modal>
+      }
     </>
   )
 }
