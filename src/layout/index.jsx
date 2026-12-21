@@ -6,7 +6,7 @@ function Layout() {
   return (
     <>
       <Header />
-      <main>
+      <main className="mx-auto max-w-[800px] p-5">
         <Outlet />
       </main>
       <Footer />
