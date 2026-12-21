@@ -1,10 +1,13 @@
+import Card from '../components/Card'
+
 function Home() {
   return (
-    <section>
-      <h2>Welcome to Recipe Book</h2>
+    <Card>
+      <h2 className="mb-4 text-[1.1rem] font-bold">Welcome to Recipe Book</h2>
       <p>Organize and discover your favorite recipes.</p>
-    </section>
+    </Card>
   )
 }
 
 export default Home
+
