@@ -1,5 +1,3 @@
-import { emptyForm } from "./empty-form"
-
 function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
 
   function handleChange(e) {
@@ -23,7 +21,6 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
     }
 
     onAdd(recipe)
-    setForm(emptyForm)
   }
 
   return (
