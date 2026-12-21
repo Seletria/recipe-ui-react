@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocalStorage } from '../../hooks/use-local-storage'
 import Modal from '../../components/Modal'
 import RecipeList from './RecipeList'
 import CreateRecipeForm from './CreateRecipeForm'
@@ -24,7 +25,7 @@ const initialRecipes = [
 ]
 
 function Recipes() {
-  const [recipes, setRecipes] = useState(initialRecipes)
+  const [recipes, setRecipes] = useLocalStorage('recipes', initialRecipes)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingRecipe, setEditingRecipe] = useState(null)
 
