@@ -22,9 +22,33 @@ header {
 }
 
 header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   max-width: 800px;
   margin: 0 auto;
-  font-size: 1.4rem;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+}
+
+nav a {
+  font-weight: 600;
+  color: #5f5750;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+  color: #d9532b;
 }
 
 main {
