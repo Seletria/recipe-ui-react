@@ -1,5 +1,6 @@
-function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
+import Button from '../../../components/Button'
 
+function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
   function handleChange(e) {
     const { name, value } = e.target
     setForm({ ...form, [name]: value })
@@ -96,7 +97,9 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
         onChange={handleChange}
       />
 
-      <button type="submit">{submitLabel}</button>
+      <Button type="submit" className="mt-4">
+        {submitLabel}
+      </Button>
     </form>
   )
 }
