@@ -4,6 +4,8 @@ import Modal from '../../components/Modal'
 import RecipeList from './RecipeList'
 import CreateRecipeForm from './CreateRecipeForm'
 import EditRecipeForm from './EditRecipeForm'
+import Button from '../../components/Button'
+import Card from '../../components/Card'
 
 const initialRecipes = [
   {
@@ -50,12 +52,12 @@ function Recipes() {
 
   return (
     <>
-      <section>
-        <div className="section-header">
-          <h2>Recipes ({recipes.length})</h2>
-          <button type="button" onClick={() => setIsModalOpen(true)}>
+      <Card>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-[1.1rem] font-bold">Recipes ({recipes.length})</h2>
+          <Button type="button" onClick={() => setIsModalOpen(true)}>
             Add New Recipe
-          </button>
+          </Button>
         </div>
         <RecipeList
           recipes={recipes}
@@ -63,9 +65,11 @@ function Recipes() {
           onEdit={setEditingRecipe}
         />
         {recipes.length === 0 && (
-          <p id="empty-message">No recipes yet. Add your first one above.</p>
+          <p id="empty-message" className="text-stone-500">
+            No recipes yet. Add your first one above.
+          </p>
         )}
-      </section>
+      </Card>
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
