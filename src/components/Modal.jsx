@@ -23,10 +23,10 @@ function Modal({ isOpen, onClose, title, children }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="modal-header">
-          <h2>{title}</h2>
+          <h2 className="text-[1.1rem] font-bold">{title}</h2>
           <button
             type="button"
-            className="modal-close"
+            className="cursor-pointer rounded-md px-2 text-2xl leading-none text-stone-500 hover:bg-stone-100 hover:text-ink"
             aria-label="Close"
             onClick={onClose}
           >
