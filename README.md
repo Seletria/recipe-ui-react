@@ -72,3 +72,7 @@ src/
 - **`useLocalStorage` custom hook.** It reads the saved value lazily on the first render, writes it back in a `useEffect` whenever it changes, and falls back to the initial value if the stored data is missing or corrupted.
 - **One form for create and edit.** `RecipeForm` is a controlled form that receives its values and setter from `CreateRecipeForm` or `EditRecipeForm`. Closing a modal unmounts its form, so the form state resets on its own.
 - **Reusable styled components.** `Button` (with `variant` and `size` props) and `Card` replace repeated Tailwind class lists. Design tokens (brand colour, page background and so on) are defined once with Tailwind's `@theme`.
+- **Deployment.** The app is deployed on Netlify and redeploys automatically on every push to `main`. `public/_redirects` rewrites all routes to `index.html` so React Router pages still work on a direct visit or a refresh.
+
+**Live demo:** https://recipino-name.netlify.app
+![Recipe Book screenshot](docs/screenshot.png)
