@@ -25,51 +25,8 @@ body {
   line-height: 1.5;
 }
 
-label {
-  display: block;
-  margin: 12px 0 4px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-input,
-select,
-textarea {
-  width: 100%;
-  padding: 10px;
-  font: inherit;
-  border: 1px solid #cfc8be;
-  border-radius: 6px;
-  background: #fff;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  outline: 2px solid #e3a58f;
-  border-color: #d9532b;
-}
-
-textarea {
-  resize: vertical;
-}
-
-.row {
-  display: flex;
-  gap: 12px;
-}
-
-.row > div {
-  flex: 1;
-}
-
 /* Mobile view */
 @media (max-width: 520px) {
-  .row {
-    flex-direction: column;
-    gap: 0;
-  }
-
   .recipe {
     flex-direction: column;
   }

@@ -1,5 +1,10 @@
 import Button from '../../../components/Button'
 
+const labelClass = 'mt-3 mb-1 block text-sm font-semibold'
+
+const fieldClass =
+  'w-full rounded-md border border-stone-300 bg-white p-2.5 focus:border-brand focus:outline-2 focus:outline-brand/40'
+
 function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
   function handleChange(e) {
     const { name, value } = e.target
@@ -26,7 +31,9 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
 
   return (
     <form id="recipe-form" onSubmit={handleSubmit}>
-      <label htmlFor="name">Recipe Name</label>
+      <label htmlFor="name" className={labelClass}>
+        Recipe Name
+      </label>
       <input
         id="name"
         name="name"
@@ -37,16 +44,20 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
         placeholder="e.g. Lentil Soup"
         value={form.name}
         onChange={handleChange}
+        className={fieldClass}
       />
 
-      <div className="row">
-        <div>
-          <label htmlFor="category">Category</label>
+      <div className="flex flex-col sm:flex-row sm:gap-3">
+        <div className="sm:flex-1">
+          <label htmlFor="category" className={labelClass}>
+            Category
+          </label>
           <select
             id="category"
             name="category"
             value={form.category}
             onChange={handleChange}
+            className={fieldClass}
           >
             <option>Breakfast</option>
             <option>Main Course</option>
@@ -57,8 +68,10 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
           </select>
         </div>
 
-        <div>
-          <label htmlFor="duration">Duration (min)</label>
+        <div className="sm:flex-1">
+          <label htmlFor="duration" className={labelClass}>
+            Duration (min)
+          </label>
           <input
             id="duration"
             name="duration"
@@ -68,16 +81,20 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
             required
             value={form.duration}
             onChange={handleChange}
+            className={fieldClass}
           />
         </div>
 
-        <div>
-          <label htmlFor="difficulty">Difficulty</label>
+        <div className="sm:flex-1">
+          <label htmlFor="difficulty" className={labelClass}>
+            Difficulty
+          </label>
           <select
             id="difficulty"
             name="difficulty"
             value={form.difficulty}
             onChange={handleChange}
+            className={fieldClass}
           >
             <option>Easy</option>
             <option>Medium</option>
@@ -86,7 +103,9 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
         </div>
       </div>
 
-      <label htmlFor="ingredients">Ingredients (comma separated)</label>
+      <label htmlFor="ingredients" className={labelClass}>
+        Ingredients (comma separated)
+      </label>
       <textarea
         id="ingredients"
         name="ingredients"
@@ -95,6 +114,7 @@ function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
         placeholder="Flour, milk, egg, sugar"
         value={form.ingredients}
         onChange={handleChange}
+        className={`${fieldClass} resize-y`}
       />
 
       <Button type="submit" className="mt-4">
