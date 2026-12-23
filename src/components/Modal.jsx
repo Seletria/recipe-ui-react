@@ -14,15 +14,18 @@ function Modal({ isOpen, onClose, title, children }) {
   if (!isOpen) return null
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-5"
+      onClick={onClose}
+    >
       <div
-        className="modal"
+        className="max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-[10px] bg-white p-5 shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="modal-header">
+        <div className="mb-2 flex items-center justify-between gap-3">
           <h2 className="text-[1.1rem] font-bold">{title}</h2>
           <button
             type="button"
