@@ -1,16 +1,74 @@
-# React + Vite
+# Recipe Book
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small recipe manager built with React and Tailwind CSS. Add, edit and delete recipes in a modal form; everything is saved in your browser, so your recipes are still there after a refresh.
 
-Currently, two official plugins are available:
+This project is a rewrite of my earlier vanilla JavaScript version, [recipe-ui](https://github.com/Seletria/recipe-ui). I rebuilt it to learn React fundamentals (components, props, state, controlled forms, custom hooks, routing) and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Add a new recipe with name, category, duration, difficulty and ingredients
+- Edit an existing recipe in the same form, pre-filled with its current values
+- Delete a recipe after a confirmation prompt
+- Recipes persist in `localStorage` (two sample recipes are shown on the first visit)
+- Client-side routing: Home, Recipes and a 404 page
+- Form validation using native HTML constraints (`required`, `minLength`, `min`/`max`)
+- Accessible modal (`role="dialog"`, closes with the Escape key or by clicking the backdrop) and descriptive `aria-label`s on the Edit and Delete buttons
+- Responsive layout, from mobile to desktop
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- [React 19](https://react.dev/)
+- [Vite](https://vite.dev/)
+- [React Router](https://reactrouter.com/)
+- [Tailwind CSS 4](https://tailwindcss.com/) (via the `@tailwindcss/vite` plugin)
+- ESLint
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+Requirements: a current LTS version of [Node.js](https://nodejs.org/) and npm.
+
+```bash
+git clone https://github.com/Seletria/recipe-ui-react.git
+cd recipe-ui-react
+npm install
+npm run dev
+```
+
+Then open the local URL printed in the terminal (usually http://localhost:5173).
+
+### Scripts
+
+| Command           | Description                              |
+| ----------------- | ---------------------------------------- |
+| `npm run dev`     | Start the development server             |
+| `npm run build`   | Create a production build in `dist/`     |
+| `npm run preview` | Preview the production build locally     |
+| `npm run lint`    | Run ESLint                               |
+
+## Project structure
+
+```
+src/
+├── components/          # Reusable UI: Button, Card, Modal
+├── hooks/
+│   └── use-local-storage.js   # Custom hook: state synced with localStorage
+├── layout/              # Header (navigation), Footer and the page layout
+├── pages/
+│   ├── Home.jsx
+│   ├── NotFound.jsx
+│   └── Recipes/
+│       ├── index.jsx            # Page: owns the recipes state
+│       ├── CreateRecipeForm.jsx
+│       ├── EditRecipeForm.jsx
+│       ├── RecipeList/          # RecipeList and RecipeItem
+│       └── shared/              # RecipeForm shared by create and edit
+├── App.jsx              # Routes
+└── main.jsx
+```
+
+## Implementation notes
+
+- **State lives in the `Recipes` page.** The list, the add modal and the edit modal all depend on the same data, so it is kept in their closest common parent and passed down through props.
+- **`useLocalStorage` custom hook.** It reads the saved value lazily on the first render, writes it back in a `useEffect` whenever it changes, and falls back to the initial value if the stored data is missing or corrupted.
+- **One form for create and edit.** `RecipeForm` is a controlled form that receives its values and setter from `CreateRecipeForm` or `EditRecipeForm`. Closing a modal unmounts its form, so the form state resets on its own.
+- **Reusable styled components.** `Button` (with `variant` and `size` props) and `Card` replace repeated Tailwind class lists. Design tokens (brand colour, page background and so on) are defined once with Tailwind's `@theme`.
