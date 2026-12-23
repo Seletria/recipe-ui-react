@@ -75,4 +75,5 @@ src/
 - **Deployment.** The app is deployed on Netlify and redeploys automatically on every push to `main`. `public/_redirects` rewrites all routes to `index.html` so React Router pages still work on a direct visit or a refresh.
 
 **Live demo:** https://recipino-name.netlify.app
+
 ![Recipe Book screenshot](docs/screenshot.png)
