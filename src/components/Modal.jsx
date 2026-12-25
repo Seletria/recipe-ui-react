@@ -25,7 +25,7 @@ function Modal({ isOpen, onClose, title, children }) {
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-2 flex items-center justify-between gap-3">
+        <div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3">
           <h2 className="text-xl font-bold">{title}</h2>
           <button
             type="button"
