@@ -2,7 +2,7 @@ import Button from '../../../components/Button'
 
 function RecipeItem({ recipe, onDelete, onEdit }) {
   return (
-    <li className="flex flex-col items-start gap-4 rounded-lg border border-line bg-page p-4 sm:flex-row sm:justify-between">
+    <li className="flex flex-col items-start gap-4 rounded-lg border border-line bg-page p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:flex-row sm:justify-between">
       <div>
         <h3 className="text-base font-bold">{recipe.name}</h3>
         <ul className="mt-2 flex flex-wrap gap-2 text-xs text-stone-600">
