@@ -26,7 +26,7 @@ function Modal({ isOpen, onClose, title, children }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-2 flex items-center justify-between gap-3">
-          <h2 className="text-[1.1rem] font-bold">{title}</h2>
+          <h2 className="text-xl font-bold">{title}</h2>
           <button
             type="button"
             className="cursor-pointer rounded-md px-2 text-2xl leading-none text-stone-500 hover:bg-stone-100 hover:text-ink"
