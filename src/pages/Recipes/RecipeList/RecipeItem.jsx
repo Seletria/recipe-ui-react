@@ -16,7 +16,8 @@ function RecipeItem({ recipe, onDelete, onEdit }) {
             {recipe.difficulty}
           </li>
         </ul>
-        <p className="mt-2 text-sm text-stone-600">
+        <p className="mt-2 text-xs font-semibold text-stone-500">Ingredients</p>
+        <p className="text-sm text-stone-600">
           {recipe.ingredients.join(', ')}
         </p>
       </div>
