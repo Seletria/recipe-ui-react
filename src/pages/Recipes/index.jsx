@@ -65,9 +65,25 @@ function Recipes() {
           onEdit={setEditingRecipe}
         />
         {recipes.length === 0 && (
-          <p id="empty-message" className="text-stone-500">
-            No recipes yet. Add your first one above.
-          </p>
+          <div id="empty-message" className="py-10 text-center">
+            <svg
+              aria-hidden="true"
+              className="mx-auto mb-3 size-10 text-stone-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 7.5C10.7 6.5 8.7 6 5 6v12c3.7 0 5.7.5 7 1.5m0-12C13.3 6.5 15.3 6 19 6v12c-3.7 0-5.7.5-7 1.5m0-12v12" />
+              <path d="M8 9h1.5M8 12h2" />
+            </svg>
+            <h3 className="text-base font-semibold">No recipes yet</h3>
+            <p className="mt-1 text-sm text-stone-500">
+              Add your first recipe using the button above.
+            </p>
+          </div>
         )}
       </Card>
       <Modal
