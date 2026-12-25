@@ -54,7 +54,7 @@ function Recipes() {
     <>
       <Card>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-[1.1rem] font-bold">Recipes ({recipes.length})</h2>
+          <h2 className="text-2xl font-bold">Recipes ({recipes.length})</h2>
           <Button type="button" onClick={() => setIsModalOpen(true)}>
             Add New Recipe
           </Button>

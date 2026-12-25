@@ -4,7 +4,7 @@ function RecipeItem({ recipe, onDelete, onEdit }) {
   return (
     <li className="flex flex-col items-start gap-4 rounded-lg border border-line bg-page p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:flex-row sm:justify-between">
       <div>
-        <h3 className="text-base font-bold">{recipe.name}</h3>
+        <h3 className="text-lg font-bold">{recipe.name}</h3>
         <ul className="mt-2 flex flex-wrap gap-2 text-xs text-stone-600">
           <li className="rounded-full border border-line bg-white px-2.5 py-1">
             {recipe.category}
