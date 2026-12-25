@@ -6,13 +6,13 @@ function RecipeItem({ recipe, onDelete, onEdit }) {
       <div>
         <h3 className="text-lg font-bold">{recipe.name}</h3>
         <ul className="mt-2 flex flex-wrap gap-2 text-xs text-stone-600">
-          <li className="rounded-full border border-line bg-white px-2.5 py-1">
+          <li className="rounded-full border border-line bg-surface px-2.5 py-1">
             {recipe.category}
           </li>
-          <li className="rounded-full border border-line bg-white px-2.5 py-1">
+          <li className="rounded-full border border-line bg-surface px-2.5 py-1">
             {recipe.duration} min
           </li>
-          <li className="rounded-full border border-line bg-white px-2.5 py-1">
+          <li className="rounded-full border border-line bg-surface px-2.5 py-1">
             {recipe.difficulty}
           </li>
         </ul>

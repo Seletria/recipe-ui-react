@@ -3,7 +3,7 @@ import Button from '../../../components/Button'
 const labelClass = 'mt-3 mb-1 block text-sm font-semibold'
 
 const fieldClass =
-  'w-full rounded-md border border-stone-300 bg-white p-2.5 focus:border-brand focus:outline-2 focus:outline-brand/40'
+  'w-full rounded-md border border-stone-300 bg-surface p-2.5 focus:border-brand focus:outline-2 focus:outline-brand/40'
 
 function RecipeForm({ onAdd, form, setForm, submitLabel = 'Add Recipe' }) {
   function handleChange(e) {

@@ -19,7 +19,7 @@ function Modal({ isOpen, onClose, title, children }) {
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-[10px] bg-white p-5 shadow-2xl"
+        className="max-h-[90vh] w-full max-w-[560px] overflow-y-auto rounded-[10px] bg-surface p-5 shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label={title}

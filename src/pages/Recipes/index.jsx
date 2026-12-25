@@ -83,7 +83,7 @@ function Recipes() {
           <div id="empty-message" className="py-10 text-center">
             <svg
               aria-hidden="true"
-              className="mx-auto mb-3 size-10 text-stone-400"
+              className="mx-auto mb-3 size-10 text-accent"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

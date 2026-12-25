@@ -2,10 +2,11 @@ const base = 'cursor-pointer rounded-md font-semibold'
 
 const variants = {
   primary: 'bg-brand text-white hover:bg-brand-dark',
-  outline: 'border border-stone-300 bg-white text-stone-600 hover:bg-stone-100',
-  danger: 'border border-red-200 bg-white text-red-700 hover:bg-red-50',
-  ghost: 'text-stone-600 hover:bg-stone-200/70',
-  ghostDanger: 'text-red-600 hover:bg-red-50',
+  outline: 'border border-line bg-surface text-brand-dark hover:bg-accent/20',
+  danger:
+    'border border-brand/30 bg-surface text-brand hover:bg-brand/10',
+  ghost: 'text-brand-dark hover:bg-accent/20',
+  ghostDanger: 'text-brand hover:bg-brand/10',
 }
 
 const sizes = {
