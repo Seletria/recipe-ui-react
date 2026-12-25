@@ -55,7 +55,22 @@ function Recipes() {
       <Card>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-2xl font-bold">Recipes ({recipes.length})</h2>
-          <Button type="button" onClick={() => setIsModalOpen(true)}>
+          <Button
+            type="button"
+            className="inline-flex items-center gap-2"
+            onClick={() => setIsModalOpen(true)}
+          >
+            <svg
+              aria-hidden="true"
+              className="size-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path d="M12 5v14m-7-7h14" />
+            </svg>
             Add New Recipe
           </Button>
         </div>
