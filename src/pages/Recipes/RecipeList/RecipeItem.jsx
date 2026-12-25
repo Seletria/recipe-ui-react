@@ -5,10 +5,18 @@ function RecipeItem({ recipe, onDelete, onEdit }) {
     <li className="flex flex-col items-start gap-4 rounded-lg border border-line bg-page p-4 sm:flex-row sm:justify-between">
       <div>
         <h3 className="text-base font-bold">{recipe.name}</h3>
-        <p className="my-0.5 text-sm text-stone-500">
-          {recipe.category} · {recipe.duration} min · {recipe.difficulty}
-        </p>
-        <p className="mt-1 text-sm text-stone-600">
+        <ul className="mt-2 flex flex-wrap gap-2 text-xs text-stone-600">
+          <li className="rounded-full border border-line bg-white px-2.5 py-1">
+            {recipe.category}
+          </li>
+          <li className="rounded-full border border-line bg-white px-2.5 py-1">
+            {recipe.duration} min
+          </li>
+          <li className="rounded-full border border-line bg-white px-2.5 py-1">
+            {recipe.difficulty}
+          </li>
+        </ul>
+        <p className="mt-2 text-sm text-stone-600">
           {recipe.ingredients.join(', ')}
         </p>
       </div>
