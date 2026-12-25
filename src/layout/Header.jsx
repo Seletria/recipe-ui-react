@@ -9,7 +9,7 @@ function Header() {
   return (
     <header className="border-b border-line bg-surface p-5">
       <div className="mx-auto flex max-w-[800px] items-center justify-between gap-4">
-        <h1 className="text-[1.4rem] font-bold">Recipe Book</h1>
+        <h1 className="text-2xl font-bold">Recipe Book</h1>
         <nav className="flex gap-4">
           <NavLink to="/" end className={linkClass}>
             Home
